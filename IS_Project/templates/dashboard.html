@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — IS Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+      padding: 40px 36px;
+      width: 400px;
+      text-align: center;
+    }
+ 
+    .icon { font-size: 52px; margin-bottom: 14px; }
+ 
+    h1 { font-size: 24px; color: #1a1a2e; margin-bottom: 8px; }
+ 
+    .welcome {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 28px;
+    }
+ 
+    .welcome span {
+      color: #00b894;
+      font-weight: 700;
+    }
+ 
+    .info-box {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+ 
+    .info-box p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+ 
+    .info-box p:last-child { margin-bottom: 0; }
+ 
+    .info-box strong { color: #333; }
+ 
+    .btn-logout {
+      display: inline-block;
+      padding: 10px 28px;
+      background: #e74c3c;
+      color: white;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+ 
+    .btn-logout:hover { background: #c0392b; }
+  </style>
+</head>
+<body>
+ 
+<div class="card">
+  <div class="icon">✅</div>
+  <h1>Login Successful!</h1>
+  <p class="welcome">Welcome, <span>{{ username }}</span>! Aap successfully login ho gaye.</p>
+ 
+  <div class="info-box">
+    <p>🔒 <strong>Password Storage:</strong> SHA-256 + Salt</p>
+    <p>🚫 <strong>Plain Text:</strong> Kabhi store nahi hota</p>
+    <p>⛔ <strong>Lockout:</strong> 5 galat attempts ke baad</p>
+    <p>⏱️ <strong>Lock Duration:</strong> 60 seconds</p>
+  </div>
+ 
+  <a href="/logout" class="btn-logout">Logout</a>
+</div>
+ 
+</body>
+</html>

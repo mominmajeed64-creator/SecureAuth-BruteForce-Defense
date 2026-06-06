@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — IS Project</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+            padding: 40px 36px;
+            width: 360px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #00b894;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 11px;
+            background: #00b894;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #00a381;
+        }
+
+        .alert {
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            color: #d63031;
+            border: 1px solid #fab;
+        }
+
+        .alert-success {
+            background: #f0fff4;
+            color: #00703c;
+            border: 1px solid #90cca7;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        .bottom-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .bottom-link a {
+            color: #4f8ef7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .bottom-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="logo">
+            <div class="icon">📝</div>
+            <h1>Sign Up</h1>
+            <p>Create new account</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error">❌ {{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+        <div class="alert alert-success">✅ {{ success }}</div>
+        {% endif %}
+
+        <form method="POST" action="/signup">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="select your username" required
+                    autocomplete="off" />
+                <p class="hint">Minimum 15 characters</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="create your Password" required />
+                <p class="hint">Minimum 15 characters</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password2">Confirm your password</label>
+                <input type="password" id="password2" name="password2" placeholder="Reright your password" required />
+            </div>
+
+            <button type="submit" class="btn">Create Account ✓</button>
+        </form>
+
+        <div class="bottom-link">
+            Already registered? <a href="/login">
+                <Legend></Legend>Log In
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>

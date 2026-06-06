@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — IS Project</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+      padding: 40px 36px;
+      width: 360px;
+    }
+ 
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+ 
+    .logo .icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+ 
+    .logo h1 {
+      font-size: 22px;
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+ 
+    .logo p {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+ 
+    .form-group {
+      margin-bottom: 16px;
+    }
+ 
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+ 
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 7px;
+      font-size: 14px;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+ 
+    input:focus {
+      border-color: #4f8ef7;
+    }
+ 
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: #4f8ef7;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+ 
+    .btn:hover { background: #3a7ae0; }
+ 
+    .alert {
+      padding: 10px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+ 
+    .alert-error  { background: #fff0f0; color: #d63031; border: 1px solid #fab; }
+    .alert-locked { background: #fffbe6; color: #b8860b; border: 1px solid #f0d060; }
+ 
+    .bottom-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #666;
+    }
+ 
+    .bottom-link a {
+      color: #4f8ef7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+ 
+    .bottom-link a:hover { text-decoration: underline; }
+ 
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 20px 0;
+    }
+ 
+    .admin-link {
+      text-align: center;
+      font-size: 12px;
+    }
+ 
+    .admin-link a { color: #aaa; text-decoration: none; }
+    .admin-link a:hover { color: #4f8ef7; }
+  </style>
+</head>
+<body>
+ 
+<div class="card">
+  <div class="logo">
+    <div class="icon">🔐</div>
+    <h1>Login</h1>
+    <p>IS Project — Secure Login System</p>
+  </div>
+ 
+  {% if error %}
+    <div class="alert {% if locked %}alert-locked{% else %}alert-error{% endif %}">
+      {% if locked %}⚠️{% else %}❌{% endif %} {{ error }}
+    </div>
+  {% endif %}
+ 
+  <form method="POST" action="/login">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="write your username" required autocomplete="off"/>
+    </div>
+ 
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="write your password" required/>
+    </div>
+ 
+    <button type="submit" class="btn">Login →</button>
+  </form>
+ 
+  <div class="bottom-link">
+    No account yet? <a href="/signup">Sign Up</a>
+  </div>
+ 
+  <hr class="divider"/>
+ 
+  <div class="admin-link">
+    <a href="/admin/users">Admin Panel</a>
+  </div>
+</div>
+ 
+</body>
+</html>
